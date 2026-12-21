@@ -10,5 +10,4 @@ Edit **`products.js`**. It holds everything customers see:
 To add photos, put them in `images/` and list them in the product's `images: [...]`.
 
 ## Hosting
-Hosted free on GitHub Pages at https://neharakshitha20.github.io/mayhem-catalog/
-(repository **Settings → Pages → Deploy from a branch → `main` / root**).
+Live at https://mayhemsoaps.pages.dev/ (Cloudflare Pages, connected to this repository; every push to `main` goes live automatically).
