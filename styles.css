@@ -175,11 +175,11 @@ b { font-weight: 600; }
 .drawer-foot { display: grid; gap: 9px; padding: 16px var(--pad) calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--butter-2); }
 .sum { display: flex; justify-content: space-between; font-size: 13.5px; }
 .sum.total { font-family: var(--serif); font-size: 18px; color: var(--teal); }
-.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .fields label { display: grid; gap: 4px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .fields label.full { grid-column: 1 / -1; }
-.fields input { width: 100%; min-width: 0; font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--text); }
-.fields input:focus { outline: 1px solid var(--teal); border-color: var(--teal); }
+.fields input, .fields textarea { width: 100%; resize: vertical; line-height: 1.45; min-width: 0; font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--text); }
+.fields input:focus, .fields textarea:focus { outline: 1px solid var(--teal); border-color: var(--teal); }
 .fine { margin: 0; font-size: 11.5px; text-align: center; color: var(--muted); }
 
 /* ---------- detail modal: full screen on phones ---------- */
@@ -276,3 +276,9 @@ b { font-weight: 600; }
   .why li { grid-template-columns: 1fr; border-bottom: 0; border-top: 1px solid var(--line); padding-top: 24px; }
   .why span { grid-row: auto; font-size: 28px; margin-bottom: 8px; }
 }
+
+/* bag: the whole drawer scrolls as one page, so items and the address form both get room on small phones */
+.drawer { overflow-y: auto; overscroll-behavior: contain; }
+.drawer-head { position: sticky; top: 0; z-index: 1; background: var(--butter); }
+.drawer-body { flex: none; overflow: visible; }
+.drawer-foot { margin-top: auto; }

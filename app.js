@@ -135,7 +135,7 @@
   $("#bagBtn").onclick = openBag; $("#bagBar").onclick = openBag; $("#closeBag").onclick = closeBag; scrim.onclick = closeBag;
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeBag(); });
 
-  const form = { name: "", place: "", note: "" };
+  const form = { name: "", address: "" };
   function renderBag() {
     $("#bagCount").textContent = count();
     const bar = $("#bagBar"), n = count(), allPriced = Object.keys(bag).every(id => byId[id].price > 0);
@@ -163,13 +163,12 @@
       ${S.shipping.freeAbove > 0 && sub < S.shipping.freeAbove ? `<p class="fine">Add ${rupee(S.shipping.freeAbove - sub)} more for free delivery</p>` : ""}
       <div class="sum total"><span>Total</span><span>${priced ? rupee(sub + ship) : "—"}</span></div>
       <div class="fields">
-        <label>Your name<input id="fName" autocomplete="name" value="${esc(form.name)}"></label>
-        <label>Pincode / city<input id="fPlace" autocomplete="postal-code" value="${esc(form.place)}"></label>
-        <label class="full">Note (optional)<input id="fNote" placeholder="Gift wrap, delivery date…" value="${esc(form.note)}"></label>
+        <label class="full">Your name<input id="fName" autocomplete="name" value="${esc(form.name)}"></label>
+        <label class="full">Delivery address<textarea id="fAddress" rows="4" autocomplete="street-address" placeholder="House / flat, street, area, city, pincode">${esc(form.address)}</textarea></label>
       </div>
       <button class="btn btn-wa" id="sendOrder">Send order on WhatsApp</button>
       <p class="fine">Your order opens in WhatsApp, ready to send. Pay by UPI after we confirm it.</p>`;
-    ["Name", "Place", "Note"].forEach(k => { $("#f" + k).oninput = e => (form[k.toLowerCase()] = e.target.value); });
+    ["Name", "Address"].forEach(k => { $("#f" + k).oninput = e => (form[k.toLowerCase()] = e.target.value); });
     $("#sendOrder").onclick = sendOrder;
   }
   $("#bagBody").addEventListener("click", e => {
@@ -191,8 +190,7 @@
       priced ? `Total: ${rupee(sub + ship)}` : null,
       "",
       `Name: ${form.name || "-"}`,
-      `Pincode / city: ${form.place || "-"}`,
-      form.note ? `Note: ${form.note}` : null,
+      `Address: ${form.address.trim() || "-"}`,
     ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
     window.open(wa(msg), "_blank", "noopener");
   }
