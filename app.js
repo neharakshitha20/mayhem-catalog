@@ -135,7 +135,7 @@
   $("#bagBtn").onclick = openBag; $("#bagBar").onclick = openBag; $("#closeBag").onclick = closeBag; scrim.onclick = closeBag;
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeBag(); });
 
-  const form = { name: "", address: "" };
+  const form = { name: "", phone: "", address: "" };
   function renderBag() {
     $("#bagCount").textContent = count();
     const bar = $("#bagBar"), n = count(), allPriced = Object.keys(bag).every(id => byId[id].price > 0);
@@ -164,11 +164,12 @@
       <div class="sum total"><span>Total</span><span>${priced ? rupee(sub + ship) : "—"}</span></div>
       <div class="fields">
         <label class="full">Your name<input id="fName" autocomplete="name" value="${esc(form.name)}"></label>
+        <label class="full">Phone number<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" value="${esc(form.phone)}"></label>
         <label class="full">Delivery address<textarea id="fAddress" rows="4" autocomplete="street-address" placeholder="House / flat, street, area, city, pincode">${esc(form.address)}</textarea></label>
       </div>
       <button class="btn btn-wa" id="sendOrder">Send order on WhatsApp</button>
       <p class="fine">Your order opens in WhatsApp, ready to send. Pay by UPI after we confirm it.</p>`;
-    ["Name", "Address"].forEach(k => { $("#f" + k).oninput = e => (form[k.toLowerCase()] = e.target.value); });
+    ["Name", "Phone", "Address"].forEach(k => { $("#f" + k).oninput = e => (form[k.toLowerCase()] = e.target.value); });
     $("#sendOrder").onclick = sendOrder;
   }
   $("#bagBody").addEventListener("click", e => {
@@ -190,6 +191,7 @@
       priced ? `Total: ${rupee(sub + ship)}` : null,
       "",
       `Name: ${form.name || "-"}`,
+      `Phone: ${form.phone.trim() || "-"}`,
       `Address: ${form.address.trim() || "-"}`,
     ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
     window.open(wa(msg), "_blank", "noopener");
