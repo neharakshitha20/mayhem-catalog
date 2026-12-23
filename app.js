@@ -210,7 +210,7 @@
   /* ---------- pay card, shipping note, footer ---------- */
   // Until a real UPI ID is set in products.js, the ID is shared on WhatsApp instead.
   const hasUpi = S.upiId && !/yourname|^\s*$/i.test(S.upiId);
-  const upiLink = `upi://pay?pa=${encodeURIComponent(S.upiId)}&pn=${encodeURIComponent(S.upiName)}&cu=INR`;
+  const upiLink = `upi://pay?pa=${encodeURIComponent(S.upiId).replace("%40", "@")}&pn=${encodeURIComponent(S.upiName)}&cu=INR`;
   $("#payCard").innerHTML = `
     ${hasUpi && S.upiQr ? `<img src="${S.upiQr}" alt="UPI QR code for ${esc(S.upiName)}">` : ""}
     <div>

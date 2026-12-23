@@ -14,7 +14,7 @@ window.SHOP = {
   whatsapp: "918939571959",            // WhatsApp number with country code
 
   // UPI details for payment
-  upiId: "yourname@upi",               // TODO: your UPI ID
+  upiId: "rakshithaneha9@oksbi",       // your UPI ID
   upiName: "MayHem",                   // name shown in the UPI app
   upiQr: "",                           // optional: "images/upi-qr.png" once you add your QR image
 
