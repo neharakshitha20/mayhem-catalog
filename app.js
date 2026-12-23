@@ -110,7 +110,7 @@
           <p class="m-meta"><b>${priceText(p)}</b> · ${esc(p.weight)}${STATUS[p.status] ? ` · <span style="color:var(--plum)">${STATUS[p.status]}</span>` : ""}</p>
           <p>${esc(p.short)}</p>
           <h4>Key ingredients</h4><p>${p.keys.map(esc).join(" · ")}</p>
-          ${(p.benefits || []).length ? `<h4>Skin benefits</h4><ul class="benefits">${p.benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+          ${(p.benefits || []).length ? `<h4>For your skin</h4><ul class="benefits">${p.benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
           ${p.goodFor ? `<h4>Good for</h4><p>${esc(p.goodFor)}</p>` : ""}
           <h4>Full ingredients</h4><p>${esc(p.ingredients)}</p>
           <h4>Care</h4><p>${esc(p.care)}</p>
@@ -226,12 +226,12 @@
 
   /* ---------- FAQ ---------- */
   const faq = [
-    ["How do I place an order?", "Add the bars you want to your bag and tap “Send order on WhatsApp”. Your order is typed out for you — just hit send. We confirm availability and the total in the chat."],
+    ["How do I place an order?", "Add the bars you want to your bag and tap “Send order on WhatsApp”. Your order is already written, so you only need to send it. We confirm availability and the total in the chat."],
     ["How do I pay?", `By UPI, after your order is confirmed.${hasUpi ? ` Our UPI ID is ${S.upiId}.` : " We share our UPI details in the WhatsApp chat."} Please send the payment screenshot in the same chat.`],
     ["Delivery", S.shipping.note],
-    ["Why does my bar look slightly different from the photo?", "Each bar is made and cut by hand, so swirls, colours and edges vary a little. That's part of the charm of small-batch soap."],
+    ["Why does my bar look slightly different from the photo?", "Each bar is made and cut by hand, so swirls, colours and edges vary a little."],
     ["Is it safe for sensitive skin?", "Every ingredient is listed on each product. If you have sensitive skin or allergies, check the full list and do a small patch test before first use."],
-    ["Gifting or bulk orders?", "Yes! Message us on WhatsApp with the quantity and date and we'll work it out together."],
+    ["Gifting or bulk orders?", "Yes. Message us on WhatsApp with the quantity and the date you need them."],
   ];
   $("#faqList").innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 

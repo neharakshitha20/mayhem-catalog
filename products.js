@@ -46,17 +46,17 @@ window.PRODUCTS = [
     price: 199,                        // price in ₹
     status: "available",
     images: ["images/choc-coffee-stack.webp", "images/choc-coffee-bars.webp"],
-    short: "A rich, café-inspired bar with real coffee and cocoa.",
+    short: "Coffee and cocoa in a base of shea butter and olive oil.",
     keys: ["Shea butter", "Olive oil", "Castor oil"],
     ingredients: "Saponified Oils of Olive, Shea Butter, Coconut, Rice Bran and Castor; Distilled Water, Coffee, Sodium Hydroxide, Sodium Lactate, Fragrance, Cocoa Powder, French Pink Clay.",
     // skin benefits: the first 3 show on the product card, all show in "Ingredients & details"
     benefits: [
-      "Shea butter and olive oil leave skin soft and nourished",
-      "Cocoa and coffee give a rich, warm café scent",
-      "French pink clay cleanses gently without stripping",
-      "Castor oil adds a creamy, cushiony lather"
+      "Shea butter and olive oil, to soften skin",
+      "French pink clay, for a smooth feel",
+      "Castor oil, for a creamy lather",
+      "Coffee and cocoa, for warmth and colour"
     ],
-    goodFor: "Normal to dry skin, and anyone who loves a coffee-shop scent",
+    goodFor: "Normal to dry skin",
     care: "Keep it dry between uses, away from the shower spray."
   },
   {
@@ -66,16 +66,16 @@ window.PRODUCTS = [
     price: 199,                        // price in ₹
     status: "available",
     images: ["images/coconut-milk-stack.webp", "images/coconut-milk-angle.webp"],
-    short: "A creamy coconut milk bar with matcha and dried coconut.",
+    short: "Made with coconut milk, matcha and dried coconut.",
     keys: ["Coconut milk", "Olive oil", "Shea butter"],
     ingredients: "Coconut Milk, Saponified Oils of Coconut, Shea Butter, Olive, Camellia, Sweet Almond and Rice Bran, Distilled Water, Sodium Hydroxide, Sodium Lactate, Fragrance, Dried Coconut Pulp, Matcha Powder, Castor Oil.",
     benefits: [
-      "Coconut milk makes it very moisturising, with a rich creamy lather",
-      "Camellia and sweet almond oils leave skin silky soft",
-      "Matcha green tea brings plant antioxidants",
-      "Shea butter helps skin feel comfortable, not tight"
+      "Coconut milk, for a creamy, moisturising lather",
+      "Camellia and sweet almond oils, to soften skin",
+      "Shea butter, for dry skin",
+      "Matcha, a natural source of antioxidants"
     ],
-    goodFor: "Dry and normal skin, and daily use for the whole family",
+    goodFor: "Dry to normal skin",
     care: "Keep it dry between uses, away from the shower spray."
   }
 ];
