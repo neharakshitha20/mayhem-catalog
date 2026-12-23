@@ -210,14 +210,12 @@
   /* ---------- pay card, shipping note, footer ---------- */
   // Until a real UPI ID is set in products.js, the ID is shared on WhatsApp instead.
   const hasUpi = S.upiId && !/yourname|^\s*$/i.test(S.upiId);
-  const upiLink = `upi://pay?pa=${encodeURIComponent(S.upiId).replace("%40", "@")}&pn=${encodeURIComponent(S.upiName)}&cu=INR`;
   $("#payCard").innerHTML = `
     ${hasUpi && S.upiQr ? `<img src="${S.upiQr}" alt="UPI QR code for ${esc(S.upiName)}">` : ""}
     <div>
       <h3>Pay by UPI</h3>
       <p>Pay only after your order is confirmed on WhatsApp, then share the screenshot in the same chat.</p>
-      ${hasUpi ? `<div class="upi-row"><span class="upi-id">${esc(S.upiId)}</span><button class="copy" id="copyUpi">Copy UPI ID</button>
-      <a class="copy" href="${upiLink}">Open UPI app</a></div>` : `<p>UPI details are sent in the chat once your order is confirmed.</p>`}
+      ${hasUpi ? `<div class="upi-row"><span class="upi-id">${esc(S.upiId)}</span><button class="copy" id="copyUpi">Copy UPI ID</button></div>` : `<p>UPI details are sent in the chat once your order is confirmed.</p>`}
     </div>`;
   if (hasUpi) $("#copyUpi").onclick = () => navigator.clipboard.writeText(S.upiId).then(() => toast("UPI ID copied"));
   $("#shipNote").textContent = S.shipping.note;

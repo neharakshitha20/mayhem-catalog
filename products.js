@@ -15,7 +15,7 @@ window.SHOP = {
 
   // UPI details for payment
   upiId: "rakshithaneha9@oksbi",       // your UPI ID
-  upiName: "MayHem",                   // name shown in the UPI app
+  upiName: "MayHem",                   // name used in the QR code description
   upiQr: "",                           // optional: "images/upi-qr.png" once you add your QR image
 
   // Launch offer, shown at the top of the page with the soap + loofah photo.
