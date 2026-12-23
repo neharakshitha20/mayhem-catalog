@@ -197,6 +197,16 @@
     window.open(wa(msg), "_blank", "noopener");
   }
 
+  /* ---------- launch offer (switch it on or off in products.js) ---------- */
+  if (S.offer && S.offer.active) {
+    $("#offer").innerHTML = `<b>${esc(S.offer.title)}</b> ${esc(S.offer.text)}`;
+    $("#offer").hidden = false;
+  } else {
+    $(".hero").classList.remove("has-offer");
+    $("#heroImg").src = "images/hero.webp";
+    $("#heroImg").alt = "Three Chocolate Coffee soap bars with coffee beans";
+  }
+
   /* ---------- pay card, shipping note, footer ---------- */
   // Until a real UPI ID is set in products.js, the ID is shared on WhatsApp instead.
   const hasUpi = S.upiId && !/yourname|^\s*$/i.test(S.upiId);

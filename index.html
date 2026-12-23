@@ -10,7 +10,7 @@
   <meta property="og:image" content="images/hero.webp">
   <meta name="theme-color" content="#fffbe8">
   <link rel="icon" href="images/favicon.png">
-  <link rel="preload" as="image" href="images/hero.webp">
+  <link rel="preload" as="image" href="images/hero-loofah.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -33,13 +33,14 @@
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero has-offer">
       <div class="hero-photo">
-        <img src="images/hero.webp" alt="Three Chocolate Coffee soap bars with coffee beans" width="900" height="1125" fetchpriority="high">
+        <img id="heroImg" src="images/hero-loofah.webp" alt="Three Chocolate Coffee soap bars with coffee beans, beside a natural loofah" width="1080" height="1350" fetchpriority="high">
       </div>
       <div class="hero-text">
         <p class="label">Handmade cold process soap</p>
         <h1>A <em>softer</em> kind<br> of indulgence.</h1>
+        <p class="offer" id="offer" hidden></p>
         <p class="lede">Small-batch bars, cut by hand, with every ingredient listed. Choose yours and order on WhatsApp.</p>
         <div class="hero-cta">
           <a class="btn btn-solid" href="#shop">Shop the soaps</a>

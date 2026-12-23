@@ -282,3 +282,10 @@ b { font-weight: 600; }
 .drawer-head { position: sticky; top: 0; z-index: 1; background: var(--butter); }
 .drawer-body { flex: none; overflow: visible; }
 .drawer-foot { margin-top: auto; }
+
+/* ---------- launch offer line in the hero ---------- */
+@media (max-width: 959px) { .has-offer .hero-text { margin-top: -112px; } }   /* that photo has empty space at the bottom */
+.offer { margin: 18px 0 0; padding-left: 14px; border-left: 2px solid var(--plum); font-size: 14px; line-height: 1.4; color: var(--text); }
+.offer b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.25; color: var(--plum); }
+.offer[hidden] { display: none; }
+@media (min-width: 960px) { .offer { font-size: 15px; } .offer b { font-size: 25px; } }

@@ -18,6 +18,14 @@ window.SHOP = {
   upiName: "MayHem",                   // name shown in the UPI app
   upiQr: "",                           // optional: "images/upi-qr.png" once you add your QR image
 
+  // Launch offer, shown at the top of the page with the soap + loofah photo.
+  // The site can't count orders: when 5 orders are in, change  active: true  to  active: false.
+  offer: {
+    active: true,
+    title: "Free natural loofah",
+    text: "with the first 5 orders"
+  },
+
   // Shipping (all amounts in ₹)
   shipping: {
     fee: 70,                           // flat delivery charge
