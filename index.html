@@ -49,8 +49,8 @@
       </div>
     </section>
 
-    <ul class="promises" aria-label="Our promises">
-      <li><b>Small batch</b><span>Made by hand</span></li>
+    <ul class="promises" aria-label="At a glance">
+      <li><b>One maker</b><span>Every bar by hand</span></li>
       <li><b>Nothing hidden</b><span>Full ingredients</span></li>
       <li><b>Easy ordering</b><span>WhatsApp + UPI</span></li>
     </ul>
@@ -59,7 +59,7 @@
       <div class="wrap">
         <header class="section-head">
           <p class="label">The collection</p>
-          <h2>Our <em>bars</em></h2>
+          <h2>The <em>bars</em></h2>
           <p>Each bar is made and cut by hand, so swirls and colours vary a little from bar to bar.</p>
         </header>
         <div class="products" id="grid"></div>
@@ -68,28 +68,24 @@
 
     <section id="why" class="section">
       <div class="wrap">
-        <header class="section-head">
-          <p class="label">Why cold process</p>
-          <h2>The glycerin <em>stays in</em></h2>
-          <p>All soap creates glycerin as it's made, the same moisturiser you'll find in good face creams. Large manufacturers often extract it and sell it separately. We leave all of it in your bar.</p>
-        </header>
-
-        <div class="versus" role="table" aria-label="Many commercial bars compared with MayHem">
-          <div class="vs-row vs-head" role="row"><span role="columnheader" class="vs-topic"></span><span role="columnheader">Many commercial bars</span><span role="columnheader">MayHem</span></div>
-          <div class="vs-row" role="row"><span role="rowheader" class="vs-topic">Glycerin</span><span role="cell">Often extracted and sold</span><span role="cell">All of it stays in</span></div>
-          <div class="vs-row" role="row"><span role="rowheader" class="vs-topic">Base</span><span role="cell">May contain synthetic detergents</span><span role="cell">Plant oils and butters</span></div>
-          <div class="vs-row" role="row"><span role="rowheader" class="vs-topic">Production</span><span role="cell">By machine, in bulk</span><span role="cell">By hand, in small batches</span></div>
+        <div class="gly">
+          <img class="gly-photo" src="images/glycerin.webp" alt="Clear, golden drops of gel on a peach background" width="1400" height="1088" loading="lazy">
+          <div class="gly-text">
+            <p class="label">Why cold process</p>
+            <h2>The glycerin <em>stays in</em></h2>
+            <p>Soap makes its own glycerin, the moisturiser in good face creams. Many factories take it out to sell. In a MayHem bar, it stays.</p>
+            <p class="gly-line">It's what draws water to your skin.<sup>*</sup></p>
+          </div>
         </div>
 
-        <ol class="why three">
-          <li><span>01</span><h3>What glycerin does</h3><p>It draws water into the outer layer of your skin, and it's among the most studied moisturisers in skincare.<sup>*</sup></p></li>
-          <li><span>02</span><h3>Oils you'd choose for your face</h3><p>Shea butter and olive oil in both bars. Camellia and sweet almond, long used in facial oils, in Coconut Milk Matcha.</p></li>
-          <li><span>03</span><h3>Four weeks before it's yours</h3><p>Every bar rests for at least four weeks while water evaporates and the soap firms. We don't sell it a day sooner.</p></li>
-        </ol>
-        <div class="why-foot">
-          <a class="btn btn-solid" href="#shop">Choose your bar</a>
-          <p class="fine-src">* On glycerin as a skincare ingredient: <a href="https://pubmed.ncbi.nlm.nih.gov/18510666/" target="_blank" rel="noopener">Fluhr et al., British Journal of Dermatology, 2008</a></p>
-        </div>
+        <h2 class="oils-head">Plant oils and shea butter. <em>No synthetic detergents.</em></h2>
+        <ul class="oils">
+          <li><img src="images/olive.webp" alt="Green olives on the branch" width="600" height="750" loading="lazy"><h3>Olive oil</h3><p>Gentle and conditioning</p></li>
+          <li><img src="images/coconut.webp" alt="A coconut cut in half" width="600" height="750" loading="lazy"><h3>Coconut</h3><p>Full, creamy lather</p></li>
+          <li><img src="images/almond.webp" alt="Almonds scattered on a pale surface" width="600" height="750" loading="lazy"><h3>Sweet almond oil</h3><p>Softens skin, in Coconut Milk Matcha</p></li>
+          <li><img src="images/camellia.webp" alt="A white camellia flower" width="600" height="750" loading="lazy"><h3>Camellia oil</h3><p>Silky feel, in Coconut Milk Matcha</p></li>
+        </ul>
+        <p class="fine-src">* <a href="https://pubmed.ncbi.nlm.nih.gov/18510666/" target="_blank" rel="noopener">Research on glycerin and skin</a>, British Journal of Dermatology, 2008</p>
       </div>
     </section>
 
@@ -101,9 +97,9 @@
         </header>
         <ol class="steps">
           <li><span>01</span><div><h3>Pick your bars</h3><p>Choose a quantity and tap <b>Add to bag</b>.</p></div></li>
-          <li><span>02</span><div><h3>Send on WhatsApp</h3><p>Open your bag, add your name and pincode, and tap <b>Send order</b>. It's typed out for you.</p></div></li>
-          <li><span>03</span><div><h3>Pay by UPI</h3><p>Once we confirm your order, pay by UPI and share the screenshot in the chat.</p></div></li>
-          <li><span>04</span><div><h3>We pack &amp; ship</h3><p id="shipNote">Your bars are packed and sent out.</p></div></li>
+          <li><span>02</span><div><h3>Send on WhatsApp</h3><p>Open your bag, add your name and address, and tap <b>Send order</b>. It's typed out for you.</p></div></li>
+          <li><span>03</span><div><h3>Pay by UPI</h3><p>Once your order is confirmed, pay by UPI and share the screenshot in the chat.</p></div></li>
+          <li><span>04</span><div><h3>Packed &amp; shipped</h3><p id="shipNote">Your bars are packed and sent out.</p></div></li>
         </ol>
         <div class="pay" id="payCard"></div>
       </div>

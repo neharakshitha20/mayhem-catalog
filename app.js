@@ -168,7 +168,7 @@
         <label class="full">Delivery address<textarea id="fAddress" rows="4" autocomplete="street-address" placeholder="House / flat, street, area, city, pincode">${esc(form.address)}</textarea></label>
       </div>
       <button class="btn btn-wa" id="sendOrder">Send order on WhatsApp</button>
-      <p class="fine">Your order opens in WhatsApp, ready to send. Pay by UPI after we confirm it.</p>`;
+      <p class="fine">Your order opens in WhatsApp, ready to send. Pay by UPI once it's confirmed.</p>`;
     ["Name", "Phone", "Address"].forEach(k => { $("#f" + k).oninput = e => (form[k.toLowerCase()] = e.target.value); });
     $("#sendOrder").onclick = sendOrder;
   }
@@ -217,7 +217,7 @@
       <h3>Pay by UPI</h3>
       <p>Pay only after your order is confirmed on WhatsApp, then share the screenshot in the same chat.</p>
       ${hasUpi ? `<div class="upi-row"><span class="upi-id">${esc(S.upiId)}</span><button class="copy" id="copyUpi">Copy UPI ID</button>
-      <a class="copy" href="${upiLink}">Open UPI app</a></div>` : `<p>We'll send our UPI details in the chat when we confirm your order.</p>`}
+      <a class="copy" href="${upiLink}">Open UPI app</a></div>` : `<p>UPI details are sent in the chat once your order is confirmed.</p>`}
     </div>`;
   if (hasUpi) $("#copyUpi").onclick = () => navigator.clipboard.writeText(S.upiId).then(() => toast("UPI ID copied"));
   $("#shipNote").textContent = S.shipping.note;
@@ -226,12 +226,12 @@
 
   /* ---------- FAQ ---------- */
   const faq = [
-    ["How do I place an order?", "Add the bars you want to your bag and tap “Send order on WhatsApp”. Your order is already written, so you only need to send it. We confirm availability and the total in the chat."],
-    ["How do I pay?", `By UPI, after your order is confirmed.${hasUpi ? ` Our UPI ID is ${S.upiId}.` : " We share our UPI details in the WhatsApp chat."} Please send the payment screenshot in the same chat.`],
+    ["How do I place an order?", "Add the bars you want to your bag and tap “Send order on WhatsApp”. Your order is already written, so you only need to send it. I'll confirm availability and the total in the chat."],
+    ["How do I pay?", `By UPI, after your order is confirmed.${hasUpi ? ` The UPI ID is ${S.upiId}.` : " I'll share the UPI details in the chat."} Please send the payment screenshot in the same chat.`],
     ["Delivery", S.shipping.note],
     ["Why does my bar look slightly different from the photo?", "Each bar is made and cut by hand, so swirls, colours and edges vary a little."],
     ["Is it safe for sensitive skin?", "Every ingredient is listed on each product. If you have sensitive skin or allergies, check the full list and do a small patch test before first use."],
-    ["Gifting or bulk orders?", "Yes. Message us on WhatsApp with the quantity and the date you need them."],
+    ["Gifting or bulk orders?", "Yes. Message me on WhatsApp with the quantity and the date you need them."],
   ];
   $("#faqList").innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
