@@ -46,7 +46,7 @@ window.PRODUCTS = [
     price: 199,                        // price in ₹
     status: "available",
     images: ["images/choc-coffee-stack.webp", "images/choc-coffee-bars.webp"],
-    short: "Coffee and cocoa in a base of shea butter and olive oil.",
+    short: "Real coffee and cocoa, in a rich bar of shea butter and olive oil.",
     keys: ["Shea butter", "Olive oil", "Castor oil"],
     ingredients: "Saponified Oils of Olive, Shea Butter, Coconut, Rice Bran and Castor; Distilled Water, Coffee, Sodium Hydroxide, Sodium Lactate, Fragrance, Cocoa Powder, French Pink Clay.",
     // skin benefits: the first 3 show on the product card, all show in "Ingredients & details"
@@ -66,7 +66,7 @@ window.PRODUCTS = [
     price: 199,                        // price in ₹
     status: "available",
     images: ["images/coconut-milk-stack.webp", "images/coconut-milk-angle.webp"],
-    short: "Made with coconut milk, matcha and dried coconut.",
+    short: "Coconut milk and matcha, in a creamy bar made for dry skin.",
     keys: ["Coconut milk", "Olive oil", "Shea butter"],
     ingredients: "Coconut Milk, Saponified Oils of Coconut, Shea Butter, Olive, Camellia, Sweet Almond and Rice Bran, Distilled Water, Sodium Hydroxide, Sodium Lactate, Fragrance, Dried Coconut Pulp, Matcha Powder, Castor Oil.",
     benefits: [
