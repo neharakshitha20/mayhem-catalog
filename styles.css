@@ -289,3 +289,29 @@ b { font-weight: 600; }
 .offer b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.25; color: var(--plum); }
 .offer[hidden] { display: none; }
 @media (min-width: 960px) { .offer { font-size: 15px; } .offer b { font-size: 25px; } }
+
+/* ---------- why cold process: comparison + sources ---------- */
+.versus { margin: 0 0 40px; }
+.vs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.vs-row:last-child { border-bottom: 1px solid var(--line); }
+.vs-row > :nth-child(2) { color: var(--muted); }
+.vs-row > :nth-child(3) { color: var(--plum); font-weight: 600; }
+.vs-topic { grid-column: 1 / -1; font-family: var(--serif); font-size: 17px; color: var(--teal); }
+.vs-head { border-top: 0; padding: 0 0 10px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.vs-head .vs-topic { display: none; }
+.why sup { line-height: 0; color: var(--plum); }
+.why-foot { margin-top: 30px; }
+.fine-src { margin: 18px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+@media (min-width: 640px) {
+  .vs-row { grid-template-columns: 1fr 1.2fr 1.2fr; gap: 24px; align-items: baseline; padding: 18px 0; font-size: 15px; }
+  .vs-topic { grid-column: auto; font-size: 20px; }
+  .vs-head { font-size: 11px; padding: 0 0 12px; }
+  .vs-head .vs-topic { display: block; }
+}
+@media (min-width: 960px) {
+  .versus { margin-bottom: 64px; }
+  .why li, .steps li { align-content: start; }   /* headings line up across the row */
+  .why-foot { margin-top: 44px; }
+}
+.versus + .why { border-top: 0; }
+@media (max-width: 639px) { .versus { margin-bottom: 14px; } }
