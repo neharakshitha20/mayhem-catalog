@@ -66,14 +66,14 @@ window.PRODUCTS = [
     price: 199,                        // price in ₹
     status: "available",
     images: ["images/orange-sunset-four.webp", "images/orange-sunset-bars.webp", "images/orange-sunset-close.webp"],
-    short: "Bright sweet orange, in a layered bar of kokum butter and plant oils.",
+    short: "Bright sweet orange and dried lavender, in a layered bar of kokum butter and plant oils.",
     keys: ["Kokum butter", "Olive oil", "Sweet almond oil"],
-    ingredients: "Saponified Oils of Olive, Sweet Almond and Castor, Kokum Butter, Coconut Oil, Rice Bran and Sunflower Oil Blend; Distilled Water, Sodium Hydroxide, Sweet Orange Fragrance Oil, Pink Mica, Orange Mica.",
+    ingredients: "Saponified Oils of Olive, Sweet Almond and Castor, Kokum Butter, Coconut Oil, Rice Bran and Sunflower Oil Blend; Distilled Water, Sodium Hydroxide, Sodium Lactate, Sweet Orange Fragrance Oil, Dried Lavender, Pink Mica, Orange Mica.",
     benefits: [
       "Kokum butter, to soften skin",
       "Olive and sweet almond oils, for a gentle feel",
       "Coconut and castor oils, for a creamy lather",
-      "Sweet orange fragrance, fresh and bright"
+      "Dried lavender, the little dark flecks in the bar"
     ],
     goodFor: "Normal to dry skin",
     care: "Keep it dry between uses, away from the shower spray."
@@ -97,14 +97,17 @@ window.PRODUCTS = [
     goodFor: "Dry to normal skin",
     care: "Keep it dry between uses, away from the shower spray."
   },
+  // The pack runs as moving text across the top of the page (strip: true), and tapping it opens the details.
+  // To take the offer down, change its status to "sold-out".
   {
     id: "pack-of-3",
+    strip: true,
     name: "Pack of 3",
     weight: "3 bars, 270 g",
     price: 539,                        // price in ₹
     was: 597,                          // the 3 bars bought separately (3 × ₹199); shown crossed out. Remove this line to hide it
     status: "available",
-    images: ["images/pack-of-3.webp"],
+    images: [],
     short: "One of each: Chocolate Coffee, Orange Sunset and Coconut Milk Matcha.",
     keys: [],
     ingredients: "",

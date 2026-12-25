@@ -51,7 +51,7 @@
       </div>
     </article>`;
   }
-  $("#grid").innerHTML = P.map((p, i) => card(p, i)).join("");
+  $("#grid").innerHTML = P.filter(p => !p.strip).map((p, i) => card(p, i)).join("");
 
   $("#grid").addEventListener("click", e => {
     const t = e.target.closest("button, a"); if (!t) return;
@@ -100,12 +100,12 @@
   const dlg = $("#detail");
   function openDetail(p) {
     dlg.innerHTML = `<button class="icon-btn m-close" aria-label="Close">✕</button>
-      <div class="m-grid">
-        <div class="m-gallery">
+      <div class="m-grid${p.strip ? " m-solo" : ""}">
+        ${p.strip ? "" : `<div class="m-gallery">
           ${p.images.length ? `<img class="m-main" src="${p.images[0]}" alt="${esc(p.name)} soap">
             ${p.images.length > 1 ? `<div class="m-thumbs">${p.images.map((src, i) => `<button class="${i ? "" : "on"}" data-src="${src}" aria-label="Photo ${i + 1}"><img src="${src}" alt=""></button>`).join("")}</div>` : ""}`
           : `<div style="position:relative;aspect-ratio:4/5">${media(p)}</div>`}
-        </div>
+        </div>`}
         <div class="m-info">
           <h2>${esc(p.name)}</h2>
           <p class="m-meta"><b>${priceText(p)}</b>${wasText(p)} · ${esc(p.weight)}${STATUS[p.status] ? ` · <span style="color:var(--plum)">${STATUS[p.status]}</span>` : ""}</p>
@@ -152,7 +152,7 @@
     $("#bagBody").innerHTML = ids.map(id => {
       const p = byId[id];
       return `<div class="line" data-id="${id}">
-        ${p.images[0] ? `<img src="${p.images[0]}" alt="">` : `<div class="thumb"></div>`}
+        ${p.images[0] ? `<img src="${p.images[0]}" alt="">` : `<img class="thumb-logo" src="images/logo.png" alt="">`}
         <div><h4>${esc(p.name)}</h4><small>${esc(p.weight)} · ${priceText(p)} each</small><br><button class="remove" data-rm="${id}">Remove</button></div>
         <div class="qty"><button data-q="-1" aria-label="Fewer">−</button><output>${bag[id]}</output><button data-q="1" aria-label="More">+</button></div>
       </div>`;
@@ -196,6 +196,21 @@
       `Address: ${form.address.trim() || "-"}`,
     ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
     window.open(wa(msg), "_blank", "noopener");
+  }
+
+  /* ---------- pack offer: text running across the page ---------- */
+  const pack = P.find(p => p.strip && canBuy(p)), strip = $("#strip");
+  if (pack) {
+    const bits = [`<b>${esc(pack.name)}</b>`, "One of each soap", `<b>${rupee(pack.price)}</b>`,
+      pack.was > pack.price ? `Save ${rupee(pack.was - pack.price)}` : "", shippingFor(pack.price) ? "" : "Free delivery"].filter(Boolean);
+    const run = `<span class="run">${bits.map(b => `<span>${b}</span>${TULIP}`).join("")}</span>`;
+    strip.innerHTML = `<span class="track" aria-hidden="true">${run.repeat(16)}</span>`;
+    strip.setAttribute("aria-label", `${pack.name}, ${rupee(pack.price)}. ${pack.short} View details`);
+    strip.hidden = false;
+    strip.onclick = () => openDetail(pack);
+    // same gentle speed on every screen: about 45 pixels a second
+    const pace = () => strip.style.setProperty("--run", Math.round($(".track", strip).scrollWidth / 2 / 45) + "s");
+    pace(); if (document.fonts) document.fonts.ready.then(pace);
   }
 
   /* ---------- launch offer (switch it on or off in products.js) ---------- */
