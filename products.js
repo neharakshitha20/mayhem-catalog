@@ -40,21 +40,20 @@ window.SHOP = {
    (a short, silent clip of 3–8 seconds; the first photo is shown while it loads). */
 window.PRODUCTS = [
   {
-    id: "chocolate-coffee",
-    name: "Chocolate Coffee",
+    id: "orange-sunset",
+    name: "Orange Sunset",
     weight: "85 g",
     price: 199,                        // price in ₹
     status: "available",
-    images: ["images/choc-coffee-stack.webp", "images/choc-coffee-bars.webp"],
-    short: "Real coffee and cocoa, in a rich bar of shea butter and olive oil.",
-    keys: ["Shea butter", "Olive oil", "Castor oil"],
-    ingredients: "Saponified Oils of Olive, Shea Butter, Coconut, Rice Bran and Castor; Distilled Water, Coffee, Sodium Hydroxide, Sodium Lactate, Fragrance, Cocoa Powder, French Pink Clay.",
-    // skin benefits: the first 3 show on the product card, all show in "Ingredients & details"
+    images: ["images/orange-sunset-bars.webp", "images/orange-sunset-close.webp"],
+    short: "Bright sweet orange, in a layered bar of kokum butter and plant oils.",
+    keys: ["Kokum butter", "Olive oil", "Sweet almond oil"],
+    ingredients: "Saponified Oils of Olive, Sweet Almond and Castor, Kokum Butter, Coconut Oil, Rice Bran and Sunflower Oil Blend; Distilled Water, Sodium Hydroxide, Sweet Orange Fragrance Oil, Pink Mica, Orange Mica.",
     benefits: [
-      "Shea butter and olive oil, to soften skin",
-      "French pink clay, for a smooth feel",
-      "Castor oil, for a creamy lather",
-      "Coffee and cocoa, for warmth and colour"
+      "Kokum butter, to soften skin",
+      "Olive and sweet almond oils, for a gentle feel",
+      "Coconut and castor oils, for a creamy lather",
+      "Sweet orange fragrance, fresh and bright"
     ],
     goodFor: "Normal to dry skin",
     care: "Keep it dry between uses, away from the shower spray."
@@ -76,6 +75,26 @@ window.PRODUCTS = [
       "Matcha, a natural source of antioxidants"
     ],
     goodFor: "Dry to normal skin",
+    care: "Keep it dry between uses, away from the shower spray."
+  },
+  {
+    id: "chocolate-coffee",
+    name: "Chocolate Coffee",
+    weight: "85 g",
+    price: 199,                        // price in ₹
+    status: "available",
+    images: ["images/choc-coffee-stack.webp", "images/choc-coffee-bars.webp"],
+    short: "Real coffee and cocoa, in a rich bar of shea butter and olive oil.",
+    keys: ["Shea butter", "Olive oil", "Castor oil"],
+    ingredients: "Saponified Oils of Olive, Shea Butter, Coconut, Rice Bran and Castor; Distilled Water, Coffee, Sodium Hydroxide, Sodium Lactate, Fragrance, Cocoa Powder, French Pink Clay.",
+    // skin benefits: the first 3 show on the product card, all show in "Ingredients & details"
+    benefits: [
+      "Shea butter and olive oil, to soften skin",
+      "French pink clay, for a smooth feel",
+      "Castor oil, for a creamy lather",
+      "Coffee and cocoa, for warmth and colour"
+    ],
+    goodFor: "Normal to dry skin",
     care: "Keep it dry between uses, away from the shower spray."
   }
 ];

@@ -204,7 +204,7 @@
   } else {
     $(".hero").classList.remove("has-offer");
     $("#heroImg").src = "images/hero.webp";
-    $("#heroImg").alt = "Three Chocolate Coffee soap bars with coffee beans";
+    $("#heroImg").alt = "Six Orange Sunset soap bars, pink over orange";
   }
 
   /* ---------- pay card, shipping note, footer ---------- */
