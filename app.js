@@ -202,11 +202,13 @@
   const loofah = S.offer && S.offer.active;
   if (pack) {
     if (loofah) pack.benefits = [`${S.offer.title}, ${S.offer.text}`, ...pack.benefits];
-    const bits = [`<b>${esc(pack.name)}</b>`, "One of each soap", `<b>${rupee(pack.price)}</b>`,
-      loofah ? esc(S.offer.title) : "", shippingFor(pack.price) ? "" : "Free delivery"].filter(Boolean);
-    const run = `<span class="run">${bits.map(b => `<span>${b}</span>${TULIP}`).join("")}</span>`;
+    // one full sentence, so the free delivery is clearly part of the pack
+    const gifts = [shippingFor(pack.price) ? "" : "free delivery",
+      loofah ? "a " + S.offer.title.charAt(0).toLowerCase() + S.offer.title.slice(1) : ""].filter(Boolean).join(" and ");
+    const line = `Buy all ${pack.includes.length} soaps as a pack for <b>${rupee(pack.price)}</b>${gifts ? ` and get ${esc(gifts)}` : ""}`;
+    const run = `<span class="run"><span>${line}</span>${TULIP}</span>`;
     strip.innerHTML = `<span class="track" aria-hidden="true">${run.repeat(16)}</span>`;
-    strip.setAttribute("aria-label", `${pack.name}, ${rupee(pack.price)}. ${pack.short} View details`);
+    strip.setAttribute("aria-label", `${line.replace(/<[^>]+>/g, "")}. View details`);
     strip.hidden = false;
     strip.onclick = () => openDetail(pack);
     // same gentle speed on every screen: about 45 pixels a second
