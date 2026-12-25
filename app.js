@@ -7,6 +7,10 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const wa = text => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
   const STATUS = { "few-left": "Only a few left", "sold-out": "Sold out", "coming-soon": "Coming soon" };
+  // an offer with an end date closes by itself at midnight, India time
+  P.forEach(p => { if (p.until && Date.now() > new Date(p.until + "T23:59:59+05:30")) p.status = "sold-out"; });
+  const endsOn = p => new Date(p.until + "T12:00:00+05:30").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
+  const untilNote = p => (p.untilText ? `<p class="until"><em>${esc(p.untilText)}</em>${p.until ? `<span>Ends ${endsOn(p)}</span>` : ""}</p>` : "");
   const canBuy = p => p.status === "available" || p.status === "few-left";
 
   /* ---------- bag state ---------- */
@@ -36,11 +40,12 @@
         ${p.images.length > 1 && !p.video ? `<span class="count-dots">${p.images.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>` : ""}
       </button>`}
       <div class="card-body">
-        <p class="label">${p.strip ? "" : String(idx + 1).padStart(2, "0") + " — "}${esc(p.weight)}${p.strip ? "" : " · Cold process"}</p>
+        <p class="label">${p.label ? esc(p.label) + " · " : ""}${p.strip ? "" : String(idx + 1).padStart(2, "0") + " — "}${esc(p.weight)}${p.strip ? "" : " · Cold process"}</p>
         <h3>${esc(p.name)}</h3>
         <p class="short">${esc(p.short)}</p>
         ${(p.benefits || []).length ? `<ul class="benefits">${p.benefits.slice(0, 3).map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         ${p.keys.length ? `<p class="keys">${p.keys.map(esc).join(" · ")}</p>` : ""}
+        ${untilNote(p)}
         <div class="card-row"><span class="price">${priceText(p)}</span><button class="text-link" data-open="${p.id}">Ingredients &amp; details</button></div>
         ${canBuy(p) ? `<div class="buy">
             <div class="qty" aria-label="Quantity"><button data-step="-1" aria-label="Fewer">−</button><output>1</output><button data-step="1" aria-label="More">+</button></div>
@@ -111,6 +116,7 @@
           <h2>${esc(p.name)}</h2>
           <p class="m-meta"><b>${priceText(p)}</b> · ${esc(p.weight)}${STATUS[p.status] ? ` · <span style="color:var(--plum)">${STATUS[p.status]}</span>` : ""}</p>
           <p>${esc(p.short)}</p>
+          ${untilNote(p)}
           ${p.keys.length ? `<h4>Key ingredients</h4><p>${p.keys.map(esc).join(" · ")}</p>` : ""}
           ${(p.benefits || []).length ? `<h4>${p.includes ? "Why the pack" : "For your skin"}</h4><ul class="benefits">${p.benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
           ${p.goodFor ? `<h4>Good for</h4><p>${esc(p.goodFor)}</p>` : ""}
@@ -207,7 +213,7 @@
     // one full sentence, so the free delivery is clearly part of the pack
     const gifts = [shippingFor(pack.price) ? "" : "free delivery",
       loofah ? "a " + S.offer.title.charAt(0).toLowerCase() + S.offer.title.slice(1) : ""].filter(Boolean).join(" and ");
-    const line = `Buy all ${pack.includes.length} soaps as a pack for <b>${rupee(pack.price)}</b>${gifts ? ` and get ${esc(gifts)}` : ""}`;
+    const line = `${pack.until ? "Until New Year, take" : "Take"} home all three soaps for <b>${rupee(pack.price)}</b>${gifts ? `, with ${esc(gifts)}` : ""}`;
     const run = `<span class="run"><span>${line}</span>${TULIP}</span>`;
     strip.innerHTML = `<span class="track" aria-hidden="true">${run.repeat(16)}</span>`;
     strip.setAttribute("aria-label", `${line.replace(/<[^>]+>/g, "")}. See the pack`);

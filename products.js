@@ -109,13 +109,15 @@ window.PRODUCTS = [
     price: 539,                        // price in ₹
     status: "available",
     images: ["images/pack-stack.webp"],
-    short: "One of each: Chocolate Coffee, Orange Sunset and Coconut Milk Matcha.",
+    until: "2026-12-31",               // last day of the offer: the pack hides itself after this. Change the date to extend it
+    untilText: "Available until New Year",
+    label: "Year-end offer",
+    short: "Chocolate Coffee, Orange Sunset and Coconut Milk Matcha. One bar of each, to keep or to give.",
     keys: [],
     ingredients: "",
     includes: ["chocolate-coffee", "orange-sunset", "coconut-milk-matcha"],   // the full ingredients come from these soaps
     benefits: [
-      "Free delivery",
-      "Three scents to try, or to gift"
+      "Free delivery, included in the price"
     ],
     goodFor: "",
     care: "Keep the bars dry between uses, away from the shower spray."

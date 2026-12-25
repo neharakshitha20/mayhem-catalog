@@ -339,3 +339,6 @@ b { font-weight: 600; }
   .pack .card-media { order: 2; }   /* photo on the right, so it alternates with the soap below */
   .pack .no-photo { grid-template-columns: 1fr; }
 }
+.until { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 4px 0 0; padding-left: 14px; border-left: 2px solid var(--plum); }
+.until em { font-family: var(--serif); font-size: 19px; line-height: 1.35; }
+.until span { font-size: 12.5px; color: var(--muted); }
