@@ -97,7 +97,8 @@ window.PRODUCTS = [
     goodFor: "Dry to normal skin",
     care: "Keep it dry between uses, away from the shower spray."
   },
-  // The pack runs as moving text across the top of the page (strip: true), and tapping it opens the details.
+  // The pack has its own section above the soaps, plus the moving text at the top of the page (strip: true).
+  // To show it without a photo, use  images: [],
   // The free loofah is added to it automatically while the launch offer above is active.
   // To take the pack down, change its status to "sold-out".
   {
@@ -107,7 +108,7 @@ window.PRODUCTS = [
     weight: "3 bars, 270 g",
     price: 539,                        // price in ₹
     status: "available",
-    images: [],
+    images: ["images/pack-stack.webp"],
     short: "One of each: Chocolate Coffee, Orange Sunset and Coconut Milk Matcha.",
     keys: [],
     ingredients: "",

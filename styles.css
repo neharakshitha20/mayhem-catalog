@@ -329,3 +329,13 @@ b { font-weight: 600; }
 .line .thumb-logo { object-fit: contain; padding: 8px; }
 .m-solo .m-info { padding-top: 60px; }
 @media (min-width: 720px) { .m-solo { grid-template-columns: 1fr; } .modal:has(.m-solo) { width: min(560px, 94vw); } .m-solo .m-info { padding: 40px; } }
+
+/* ---------- pack of 3 section ---------- */
+.pack[hidden] { display: none; }
+.pack .card-media { aspect-ratio: 1; }
+@media (max-width: 959px) { .pack { padding-top: 20px; padding-bottom: 40px; } }
+.pack .no-photo .card-body { margin: 0 auto; max-width: 480px; width: 100%; }
+@media (min-width: 960px) {
+  .pack .card-media { order: 2; }   /* photo on the right, so it alternates with the soap below */
+  .pack .no-photo { grid-template-columns: 1fr; }
+}

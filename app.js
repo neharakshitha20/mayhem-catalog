@@ -29,14 +29,14 @@
 
   function card(p, idx) {
     const st = STATUS[p.status];
-    return `<article class="card" data-id="${p.id}">
-      <button class="card-media" data-open="${p.id}" aria-label="View ${esc(p.name)} details">
+    return `<article class="card${p.images.length || !p.strip ? "" : " no-photo"}" data-id="${p.id}">
+      ${p.strip && !p.images.length ? "" : `<button class="card-media" data-open="${p.id}" aria-label="View ${esc(p.name)} details">
         ${media(p)}
         ${st ? `<span class="badge ${p.status === "sold-out" ? "out" : ""}">${st}</span>` : ""}
         ${p.images.length > 1 && !p.video ? `<span class="count-dots">${p.images.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>` : ""}
-      </button>
+      </button>`}
       <div class="card-body">
-        <p class="label">${String(idx + 1).padStart(2, "0")} — ${esc(p.weight)} · Cold process</p>
+        <p class="label">${p.strip ? "" : String(idx + 1).padStart(2, "0") + " — "}${esc(p.weight)}${p.strip ? "" : " · Cold process"}</p>
         <h3>${esc(p.name)}</h3>
         <p class="short">${esc(p.short)}</p>
         ${(p.benefits || []).length ? `<ul class="benefits">${p.benefits.slice(0, 3).map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
@@ -52,7 +52,7 @@
   }
   $("#grid").innerHTML = P.filter(p => !p.strip).map((p, i) => card(p, i)).join("");
 
-  $("#grid").addEventListener("click", e => {
+  const onCardClick = e => {
     const t = e.target.closest("button, a"); if (!t) return;
     const cardEl = t.closest(".card");
     if (t.dataset.step) {
@@ -64,7 +64,9 @@
       toast(`Added ${q} × ${byId[t.dataset.add].name}`); tulipShower();
       $("#bagBtn").classList.remove("bump"); void $("#bagBtn").offsetWidth; $("#bagBtn").classList.add("bump");
     } else if (t.dataset.open) openDetail(byId[t.dataset.open]);
-  });
+  };
+  $("#grid").addEventListener("click", onCardClick);
+  $("#packCard").addEventListener("click", onCardClick);
 
   /* ---------- tulip shower: dark plum tulips fall when a soap is added ---------- */
   const TULIP = `<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 3c-1.6 1.4-2.6 3.2-3 5C7.6 6 5.6 4.6 3.5 4.2 3 10 5.6 15 12 15s9-5 8.5-10.8c-2.1.4-4.1 1.8-5.5 3.8-.4-1.8-1.4-3.6-3-5Z" fill="currentColor"/><path d="M12 15v17M12 27c-3.5-.6-6-3-6.8-6.6 3.6.3 6 2.6 6.8 6.6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
@@ -99,8 +101,8 @@
   const dlg = $("#detail");
   function openDetail(p) {
     dlg.innerHTML = `<button class="icon-btn m-close" aria-label="Close">✕</button>
-      <div class="m-grid${p.strip ? " m-solo" : ""}">
-        ${p.strip ? "" : `<div class="m-gallery">
+      <div class="m-grid${p.strip && !p.images.length ? " m-solo" : ""}">
+        ${p.strip && !p.images.length ? "" : `<div class="m-gallery">
           ${p.images.length ? `<img class="m-main" src="${p.images[0]}" alt="${esc(p.name)} soap">
             ${p.images.length > 1 ? `<div class="m-thumbs">${p.images.map((src, i) => `<button class="${i ? "" : "on"}" data-src="${src}" aria-label="Photo ${i + 1}"><img src="${src}" alt=""></button>`).join("")}</div>` : ""}`
           : `<div style="position:relative;aspect-ratio:4/5">${media(p)}</div>`}
@@ -197,7 +199,7 @@
     window.open(wa(msg), "_blank", "noopener");
   }
 
-  /* ---------- pack offer: text running across the page ---------- */
+  /* ---------- pack offer: its own section, and text running across the page ---------- */
   const pack = P.find(p => p.strip && canBuy(p)), strip = $("#strip");
   const loofah = S.offer && S.offer.active;
   if (pack) {
@@ -208,9 +210,11 @@
     const line = `Buy all ${pack.includes.length} soaps as a pack for <b>${rupee(pack.price)}</b>${gifts ? ` and get ${esc(gifts)}` : ""}`;
     const run = `<span class="run"><span>${line}</span>${TULIP}</span>`;
     strip.innerHTML = `<span class="track" aria-hidden="true">${run.repeat(16)}</span>`;
-    strip.setAttribute("aria-label", `${line.replace(/<[^>]+>/g, "")}. View details`);
+    strip.setAttribute("aria-label", `${line.replace(/<[^>]+>/g, "")}. See the pack`);
     strip.hidden = false;
-    strip.onclick = () => openDetail(pack);
+    $("#packCard").innerHTML = card(pack);
+    $("#pack").hidden = false;
+    strip.onclick = () => $("#pack").scrollIntoView();
     // same gentle speed on every screen: about 45 pixels a second
     const pace = () => strip.style.setProperty("--run", Math.round($(".track", strip).scrollWidth / 2 / 45) + "s");
     pace(); if (document.fonts) document.fonts.ready.then(pace);
