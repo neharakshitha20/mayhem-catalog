@@ -40,6 +40,26 @@ window.SHOP = {
    (a short, silent clip of 3–8 seconds; the first photo is shown while it loads). */
 window.PRODUCTS = [
   {
+    id: "chocolate-coffee",
+    name: "Chocolate Coffee",
+    weight: "85 g",
+    price: 199,                        // price in ₹
+    status: "available",
+    images: ["images/choc-coffee-stack.webp", "images/choc-coffee-bars.webp"],
+    short: "Real coffee and cocoa, in a rich bar of shea butter and olive oil.",
+    keys: ["Shea butter", "Olive oil", "Castor oil"],
+    ingredients: "Saponified Oils of Olive, Shea Butter, Coconut, Rice Bran and Castor; Distilled Water, Coffee, Sodium Hydroxide, Sodium Lactate, Fragrance, Cocoa Powder, French Pink Clay.",
+    // skin benefits: the first 3 show on the product card, all show in "Ingredients & details"
+    benefits: [
+      "Shea butter and olive oil, to soften skin",
+      "French pink clay, for a smooth feel",
+      "Castor oil, for a creamy lather",
+      "Coffee and cocoa, for warmth and colour"
+    ],
+    goodFor: "Normal to dry skin",
+    care: "Keep it dry between uses, away from the shower spray."
+  },
+  {
     id: "orange-sunset",
     name: "Orange Sunset",
     weight: "85 g",
@@ -75,26 +95,6 @@ window.PRODUCTS = [
       "Matcha, a natural source of antioxidants"
     ],
     goodFor: "Dry to normal skin",
-    care: "Keep it dry between uses, away from the shower spray."
-  },
-  {
-    id: "chocolate-coffee",
-    name: "Chocolate Coffee",
-    weight: "85 g",
-    price: 199,                        // price in ₹
-    status: "available",
-    images: ["images/choc-coffee-stack.webp", "images/choc-coffee-bars.webp"],
-    short: "Real coffee and cocoa, in a rich bar of shea butter and olive oil.",
-    keys: ["Shea butter", "Olive oil", "Castor oil"],
-    ingredients: "Saponified Oils of Olive, Shea Butter, Coconut, Rice Bran and Castor; Distilled Water, Coffee, Sodium Hydroxide, Sodium Lactate, Fragrance, Cocoa Powder, French Pink Clay.",
-    // skin benefits: the first 3 show on the product card, all show in "Ingredients & details"
-    benefits: [
-      "Shea butter and olive oil, to soften skin",
-      "French pink clay, for a smooth feel",
-      "Castor oil, for a creamy lather",
-      "Coffee and cocoa, for warmth and colour"
-    ],
-    goodFor: "Normal to dry skin",
     care: "Keep it dry between uses, away from the shower spray."
   }
 ];
