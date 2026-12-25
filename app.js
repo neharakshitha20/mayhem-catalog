@@ -3,7 +3,6 @@
   const $ = (s, el = document) => el.querySelector(s);
   const rupee = n => "₹" + Number(n).toLocaleString("en-IN");
   const priceText = p => (p.price > 0 ? rupee(p.price) : "₹ —");
-  const wasText = p => (p.was > p.price ? ` <s class="was" aria-label="Separately ${rupee(p.was)}">${rupee(p.was)}</s>` : "");
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const wa = text => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -42,7 +41,7 @@
         <p class="short">${esc(p.short)}</p>
         ${(p.benefits || []).length ? `<ul class="benefits">${p.benefits.slice(0, 3).map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         ${p.keys.length ? `<p class="keys">${p.keys.map(esc).join(" · ")}</p>` : ""}
-        <div class="card-row"><span class="price">${priceText(p)}${wasText(p)}</span><button class="text-link" data-open="${p.id}">Ingredients &amp; details</button></div>
+        <div class="card-row"><span class="price">${priceText(p)}</span><button class="text-link" data-open="${p.id}">Ingredients &amp; details</button></div>
         ${canBuy(p) ? `<div class="buy">
             <div class="qty" aria-label="Quantity"><button data-step="-1" aria-label="Fewer">−</button><output>1</output><button data-step="1" aria-label="More">+</button></div>
             <button class="btn btn-solid" data-add="${p.id}">Add to bag</button>
@@ -108,7 +107,7 @@
         </div>`}
         <div class="m-info">
           <h2>${esc(p.name)}</h2>
-          <p class="m-meta"><b>${priceText(p)}</b>${wasText(p)} · ${esc(p.weight)}${STATUS[p.status] ? ` · <span style="color:var(--plum)">${STATUS[p.status]}</span>` : ""}</p>
+          <p class="m-meta"><b>${priceText(p)}</b> · ${esc(p.weight)}${STATUS[p.status] ? ` · <span style="color:var(--plum)">${STATUS[p.status]}</span>` : ""}</p>
           <p>${esc(p.short)}</p>
           ${p.keys.length ? `<h4>Key ingredients</h4><p>${p.keys.map(esc).join(" · ")}</p>` : ""}
           ${(p.benefits || []).length ? `<h4>${p.includes ? "Why the pack" : "For your skin"}</h4><ul class="benefits">${p.benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
@@ -200,9 +199,11 @@
 
   /* ---------- pack offer: text running across the page ---------- */
   const pack = P.find(p => p.strip && canBuy(p)), strip = $("#strip");
+  const loofah = S.offer && S.offer.active;
   if (pack) {
+    if (loofah) pack.benefits = [`${S.offer.title}, ${S.offer.text}`, ...pack.benefits];
     const bits = [`<b>${esc(pack.name)}</b>`, "One of each soap", `<b>${rupee(pack.price)}</b>`,
-      pack.was > pack.price ? `Save ${rupee(pack.was - pack.price)}` : "", shippingFor(pack.price) ? "" : "Free delivery"].filter(Boolean);
+      loofah ? esc(S.offer.title) : "", shippingFor(pack.price) ? "" : "Free delivery"].filter(Boolean);
     const run = `<span class="run">${bits.map(b => `<span>${b}</span>${TULIP}`).join("")}</span>`;
     strip.innerHTML = `<span class="track" aria-hidden="true">${run.repeat(16)}</span>`;
     strip.setAttribute("aria-label", `${pack.name}, ${rupee(pack.price)}. ${pack.short} View details`);

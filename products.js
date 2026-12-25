@@ -98,14 +98,14 @@ window.PRODUCTS = [
     care: "Keep it dry between uses, away from the shower spray."
   },
   // The pack runs as moving text across the top of the page (strip: true), and tapping it opens the details.
-  // To take the offer down, change its status to "sold-out".
+  // The free loofah is added to it automatically while the launch offer above is active.
+  // To take the pack down, change its status to "sold-out".
   {
     id: "pack-of-3",
     strip: true,
     name: "Pack of 3",
     weight: "3 bars, 270 g",
     price: 539,                        // price in ₹
-    was: 597,                          // the 3 bars bought separately (3 × ₹199); shown crossed out. Remove this line to hide it
     status: "available",
     images: [],
     short: "One of each: Chocolate Coffee, Orange Sunset and Coconut Milk Matcha.",
@@ -113,7 +113,6 @@ window.PRODUCTS = [
     ingredients: "",
     includes: ["chocolate-coffee", "orange-sunset", "coconut-milk-matcha"],   // the full ingredients come from these soaps
     benefits: [
-      "₹58 less than buying them one by one",
       "Free delivery",
       "Three scents to try, or to gift"
     ],
